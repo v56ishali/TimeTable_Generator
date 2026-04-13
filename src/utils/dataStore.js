@@ -2,7 +2,7 @@ import { subjectData as staticData } from '../data/subjectData.js';
 import { staffMembers as staticStaff } from '../data/staffMembers.js';
 import { academicCalendar as defaultAcademicCalendar } from '../data/academicCalendar.js';
 
-const API_BASE_URL = 'http://localhost:5000/api';
+const API_BASE_URL = import.meta.env.PROD ? '/api' : 'http://localhost:5000/api';
 
 // Helper: Fetch with Timeout
 const fetchWithTimeout = async (url, options = {}, timeout = 2000) => {
